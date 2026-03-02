@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const students = [
+            { id: "S01", name: "Nguyen Van A", age: 19, gpa: 8.9, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S02", name: "Tran Thi B", age: 18, gpa: 7.5, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S03", name: "Le Van C", age: 21, gpa: 6.2, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S04", name: "Pham Thi D", age: 20, gpa: 0, status: "inactive", createdAt: Date.now(), updatedAt: null, deletedAt: Date.now() },
+            { id: "S05", name: "Hoang Van E", age: 22, gpa: 2.8, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S06", name: "Do Thi F", age: 17, gpa: 9.1, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S07", name: "Bui Van G", age: 25, gpa: 4.9, status: "inactive", createdAt: Date.now(), updatedAt: null, deletedAt: Date.now() },
+            { id: "S08", name: "Vu Thi H", age: 23, gpa: 8.4, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S09", name: "Dang Van I", age: 28, gpa: 7.0, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null },
+            { id: "S10", name: "Nguyen Thi K", age: 16, gpa: 5.5, status: "active", createdAt: Date.now(), updatedAt: null, deletedAt: null }
+        ];
+
+        let choice;
+
+        const createStudent = () => {
+            let id;
+            while(true) {
+                id = prompt("Nhập id người dùng");
+                if( !id || id.trim() === "" ) {
+                    alert("ID không được để trống");
+                    continue;
+                }
+                let checkId = students.find(student => student.id === id)
+                if(checkId) {
+                    alert("ID đã có, vui lòng nhập ID khác");
+                    continue;
+                }
+                break;
+            }
+            
+            let name;
+            while(true) {
+                name = prompt("Nhập tên người dùng");
+                if(!name || name.trim() === "") {
+                    alert("Tên không được để trống");
+                    continue;
+                }
+                break;
+            }
+
+            let age;
+            while(true) {
+                age = +prompt("Nhập tuổi người dùng");
+                if(isNaN(age) || age < 16 || age > 60) {
+                    alert("Tuổi không hợp lệ ! Tuổi chỉ trong khoảng 16 - 60 tuổi!");
+                    continue;
+                }
+                break;
+            }
+
+            let gpa;
+            while(true) {
+                gpa = parseFloat(prompt("Nhập gpa người dùng"));
+                if(isNaN(gpa) || gpa < 0 || gpa > 10) {
+                    alert("GPA không hợp lệ ! GPA chỉ trong khoảng 0 - 10 !");
+                    continue;
+                }
+                break;
+            }
+
+            let status;
+            while(true) {
+                status = prompt("Nhập trạng thái người dùng ( active / inactive ) (bỏ trống để nhập tự động) ");
+                if(!status || status.trim() === ""  ) {
+                    status = "active";
+                    break;
+                }
+                if(status !== "active" && status !== "inactive") {
+                    alert("Trạng thái chỉ được là active hoặc inactive");
+                    continue;
+                }
+                break;
+            }
+            const newStudent = {
+                id,
+                name,
+                age,
+                gpa,
+                status,
+                createdAt: Date.now(),
+                updatedAt: null,
+                deletedAt: null
+            }
+            students.push(newStudent);
+            console.log(newStudent);
+            alert("Đã thêm thành công");
+        }
+
+        const updateStudent = () => {
+            let findId;
+            do {
+                const inputId = prompt("Nhập id muốn sửa: ");
+                findId = students.find(student => student.id === inputId);
+                if(findId) {
+                    const newName = prompt("Nhập tên mới (bỏ trống nếu không muốn sửa) : ");
+                    if(newName && newName.trim() !== "" ) {
+                        findId.name = newName;
+                    }
+                    const inputAge = prompt("Nhập tuổi (bỏ trống nếu không muốn sửa) : ");
+                    if(inputAge && inputAge.trim() !== "" ) {
+                        const newAge = +inputAge; 
+                        if (isNaN(newAge) || newAge < 16 || newAge > 60) {
+                           alert("Tuổi không hợp lệ ! Giữ nguyên tuổi cũ ! ")
+                        }else {
+                            findId.age = newAge;
+                        }   
+                    }
+                    const inputGpa= prompt("Nhập gpa mới (bỏ trống nếu không muốn sửa) : ");
+                    if(inputGpa && inputGpa.trim() !== "" ) {
+                        const newGpa = parseFloat(inputGpa);
+                        if (isNaN(newGpa) || newGpa < 0 || newGpa > 10) {
+                            alert("GPA không hợp lệ ! Giữ nguyên GPA cũ !")
+                        } else {
+                            findId.gpa = newGpa;
+                        }
+                    }
+                    const newStatus = prompt("Nhập trạng thái mới: ");
+                    if(newStatus && newStatus.trim() !== "" ) {
+                        findId.status = newStatus;
+                    }
+    
+                    findId.updatedAt = Date.now();
+                    alert("Cập nhật thành công");
+                    break;
+                } else {
+                    alert("Không tìm thấy ID này! Xin vui lòng nhập lại!");
+                }
+            } while (!findId);
+        }
+
+        const softDeleteStudent = () => {
+            let idXoa = prompt("Nhập ID sinh viên muốn xóa:");
+            let sv = students.find(s => s.id === idXoa && s.deletedAt === null);
+
+            if (sv) {
+                let xacNhan = confirm(`Bạn có chắc muốn xóa sinh viên ${sv.name}?`);
+                if (xacNhan) {
+                    sv.status = "inactive";
+                    sv.deletedAt = Date.now();
+                    alert("Đã xóa tạm thời thành công!");
+                }
+            } else {
+                alert("Không tìm thấy sinh viên hoặc sinh viên đã bị xóa trước đó!");
+            }
+        }
+
+        const restoreStudent = () => {
+            let idKhoiPhuc = prompt("Nhập ID sinh viên muốn khôi phục:");
+            let sv = students.find(s => s.id === idKhoiPhuc && s.deletedAt !== null);
+
+            if (sv) {
+                sv.status = "active";
+                sv.deletedAt = null;
+                sv.updatedAt = Date.now();
+                alert(`Đã khôi phục sinh viên ${sv.name} thành công!`);
+            } else {
+                alert("Không tìm thấy sinh viên này trong danh sách đã xóa!");
+            }
+        }
+
+        const viewStudents = () => {
+            let danhSachHienThi = students.filter(s => s.deletedAt === null);
+            if (danhSachHienThi.length === 0) {
+                alert("Danh sách trống!");
+                return;
+            }
+            
+            let noiDung = "DANH SÁCH SINH VIÊN HIỆN TẠI:\n";
+            danhSachHienThi.forEach((s, index) => {
+                noiDung += `${index + 1}. ID: ${s.id} | Tên: ${s.name} | GPA: ${s.gpa}\n`;
+            });
+            alert(noiDung);
+            console.log(danhSachHienThi);
+        }
+
+        const analyticsDashboard = () => {
+            let thongKe = students.reduce((acc, sv) => {
+                acc.tong++;
+                if (sv.deletedAt === null) {
+                    acc.dangHoc++;
+                    acc.tongGpa += sv.gpa;
+                    if (sv.status === "active") acc.activeCount++;
+                    else acc.inactiveCount++;
+                }
+                return acc;
+            }, { tong: 0, dangHoc: 0, tongGpa: 0, activeCount: 0, inactiveCount: 0 });
+
+            let gpaTb = thongKe.dangHoc > 0 ? (thongKe.tongGpa / thongKe.dangHoc).toFixed(2) : 0;
+
+            let ketQua = `
+                ==== THỐNG KÊ ====
+                - Tổng số: ${thongKe.tong}
+                - Đang học: ${thongKe.dangHoc}
+                - Đã xóa: ${thongKe.tong - thongKe.dangHoc}
+                - GPA trung bình: ${gpaTb}
+                - Trạng thái Active: ${thongKe.activeCount}
+                - Trạng thái Inactive: ${thongKe.inactiveCount}
+            `;
+            alert(ketQua);
+        }
+
+        do {
+            choice = +prompt(`
+            ==== STUDENT MANAGER ADVANCED ====
+                1. Create Student
+                2. Update Student
+                3. Soft Delete Student
+                4. Restore Student
+                5. View Students
+                6. Analytics Dashboard
+                7. Exit
+            `);
+
+            switch (choice) {
+                case 1:
+                    createStudent();
+                    break;
+
+                case 2:
+                    updateStudent();
+                    break;
+
+                case 3:
+                    softDeleteStudent();
+                    break;
+
+                case 4:
+                    restoreStudent();
+                    break;
+
+                case 5:
+                    viewStudents();
+                    break;
+
+                case 6:
+                    analyticsDashboard();
+                    break;
+
+                case 7:
+                    alert("Hệ thống đã thoát!");
+                    break;
+
+                default:
+                    alert("Lựa chọn không hợp lệ, vui lòng chọn từ 1-7!");
+                    break;
+            }
+        } while (choice !== 7);
+
+    </script>
+</body>
+</html>
